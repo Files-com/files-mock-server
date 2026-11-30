@@ -71,7 +71,7 @@ module FilesMockServer
     end
     get "/api/rest/v1/automations/application_actions" do
       status 200
-      [ { "application" => { "key" => "example", "name" => "example", "brand" => "example" }, "key" => "example", "name" => "example", "description" => "example", "fingerprint" => "example", "fields" => [ "example" ], "output" => "example", "origins" => [ "example" ], "authentication" => [ "example" ] } ]
+      [ { "application" => { "key" => "example", "name" => "example", "brand" => "example", "logo_url" => "example" }, "key" => "example", "name" => "example", "description" => "example", "fingerprint" => "example", "fields" => [ "example" ], "output" => "example", "origins" => [ "example" ], "authentication" => [ "example" ] } ]
     end
 
     params do
@@ -80,7 +80,7 @@ module FilesMockServer
     end
     get "/api/rest/v1/automations/applications" do
       status 200
-      [ { "key" => "example", "name" => "example", "brand" => "example" } ]
+      [ { "key" => "example", "name" => "example", "brand" => "example", "logo_url" => "example" } ]
     end
 
     get "/api/rest/v1/automations/authoring_schema" do

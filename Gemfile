@@ -7,7 +7,7 @@ gem 'grape', '~> 3.1.1'
 gem 'ostruct', '~> 0.6'
 gem 'puma', '~> 8.0', '>= 8.0.2'
 gem 'puma-daemon', '~> 0.5', require: false
-gem 'rack', '~> 3.2', '>= 3.2.8'
+gem 'rack', '~> 3.2', '>= 3.2.9'
 # Exact, and the same in the gemspec: setup.sh, build.sh and lint.sh format and check the generated code
 # with this version, and the image installs it.
 gem 'rubocop', '= 1.91.0'

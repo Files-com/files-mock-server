@@ -14,7 +14,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'activesupport', '~> 8.1', '>= 8.1.4.1'
   s.add_dependency 'grape', '~> 3.1.1'
   s.add_dependency 'puma', '~> 8.0', '>= 8.0.2'
-  s.add_dependency 'rack', '~> 3.2', '>= 3.2.8'
+  s.add_dependency 'rack', '~> 3.2', '>= 3.2.9'
   s.add_dependency 'rubocop', '= 1.91.0'
 
   s.files = `find *`.split("\n").uniq.sort.reject(&:empty?)

@@ -69,7 +69,7 @@ GEM
       puma (>= 5.0)
       rack
     racc (1.7.3)
-    rack (3.2.8)
+    rack (3.2.9)
     rainbow (3.1.1)
     regexp_parser (2.13.1)
     rubocop (1.91.0)
@@ -105,7 +105,7 @@ DEPENDENCIES
   ostruct (~> 0.6)
   puma (~> 8.0, >= 8.0.2)
   puma-daemon (~> 0.5)
-  rack (~> 3.2, >= 3.2.8)
+  rack (~> 3.2, >= 3.2.9)
   rubocop (= 1.91.0)
 
 BUNDLED WITH

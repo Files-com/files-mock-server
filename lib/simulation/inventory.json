@@ -1,7 +1,7 @@
 {
   "format": "files-mock-inventory",
   "format_version": 1,
-  "swagger_sha256": "d4caf6d8c2ea50128d4c8bd907753a1f8b8b42a8c86126c60fbd033d3f47de05",
+  "swagger_sha256": "3d6c34357c6d582bf871a85edbed44d472872bade00deb1ba8abe12ec0883e6f",
   "models": 153,
   "operations": 428,
   "dispositions": {

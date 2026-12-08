@@ -2308,10 +2308,8 @@
             "permission_set": {
               "type": "string",
               "enum": [
-                "none",
                 "full",
                 "desktop_app",
-                "sync_app",
                 "office_integration",
                 "mobile_app",
                 "files_only"
@@ -2404,10 +2402,8 @@
         "permission_set": {
           "type": "string",
           "enum": [
-            "none",
             "full",
             "desktop_app",
-            "sync_app",
             "office_integration",
             "mobile_app",
             "files_only"

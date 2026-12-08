@@ -3,7 +3,7 @@ inherit_mode:
     - Include
 
 AllCops:
-  # The mock's minimum Ruby, as files.com-mock-server.gemspec declares it.
+  # The mock's minimum Ruby, which README states.
   TargetRubyVersion: 3.3
   NewCops: enable
   # Besides RuboCop's default Ruby files: setup.sh, test.sh and build.sh are Ruby scripts, and RuboCop

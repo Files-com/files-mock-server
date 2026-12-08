@@ -1,0 +1,8 @@
+# Files for developing and testing the server, which the image does not run.
+.rubocop.yml
+build.sh
+lint.sh
+pre_commit.sh
+setup.sh
+test.sh
+test/

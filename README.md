@@ -109,23 +109,27 @@ The server in the image is this directory's, so its generation receipt
 (`lib/simulation/generation.json`) and its readiness report (below) say
 which schema it was generated from; check them before you rely on a run.
 
-The image starts from the official `ruby:4.0.10-bookworm` image (Ruby
-4.0.10 on Debian 12), pinned by its digest, and keeps that image's
-RubyGems. It installs the Bundler that `Gemfile.lock` names (4.0.21), then
-exactly the locked gems, frozen: a `Gemfile` that disagrees with
-`Gemfile.lock` fails the build instead of changing the lock. The pin stops
-the base from changing between builds; it does not keep the base's
-operating system, Ruby or RubyGems up to date. Only linux/amd64 builds have
-been checked.
+The image is built in two stages from the official Ruby 4.0.10 images on
+Debian 12, each pinned by its digest. The build stage,
+`ruby:4.0.10-bookworm`, has the compilers the native gems need. The image
+itself starts from `ruby:4.0.10-slim-bookworm`, keeps that image's
+RubyGems, and takes only the installed gems from the build stage. The build
+installs the Bundler that `Gemfile.lock` names (4.0.21), then exactly the
+locked gems outside the development and test groups, frozen: a `Gemfile`
+that disagrees with `Gemfile.lock` fails the build instead of changing the
+lock. The pins stop the bases from changing between builds. They do not
+keep the bases' operating system, Ruby or RubyGems up to date. Only
+linux/amd64 builds have been checked.
 
-Before the gems, the build applies the security fixes the pinned base does
+Before the gems, each stage applies the security fixes its pinned base does
 not have yet. `image-updates.sh` pins each one by version and SHA-256.
 Today that is json 2.19.9 from rubygems.org, which replaces Ruby 4.0.10's
 default json 2.18.3 (CVE-2026-54696), whose files the build removes, so
-Ruby run outside the bundle loads the fixed version; the server itself
-runs with the json `Gemfile.lock` names. The script can also pin Debian 12
-packages from Debian's security archive. The 4.0.10 base already has
-OpenSSL 3.0.22 and libde265 1.0.11-1+deb12u4, so it pins none now. When
+Ruby run outside the bundle loads the fixed version. The build stage
+compiles it, and the image takes it from there. The server itself runs
+with the json `Gemfile.lock` names. The script can also pin Debian 12
+packages from Debian's security archive. The 4.0.10 slim base already has
+OpenSSL 3.0.22, so it pins none now. When
 Debian replaces a pinned package version with a newer fix, that pin needs
 updating: an online build fails once Debian's archive no longer serves it.
 

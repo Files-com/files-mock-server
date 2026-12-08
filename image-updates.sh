@@ -3,14 +3,15 @@
 # (see README, "Docker Image Usage"):
 # - json 2.19.9 (CVE-2026-54696), which replaces Ruby 4.0.10's default json 2.18.3 for Ruby run outside the bundle.
 #   The server keeps the json version its Gemfile.lock names.
-# The 4.0.10 base already has Debian 12's OpenSSL 3.0.22-1~deb12u2 and libde265-0 1.0.11-1+deb12u4, so no Debian
-# package is pinned. A Debian fix goes in UPDATES as its amd64 .deb from Debian's security archive.
+# The 4.0.10 slim base already has Debian 12's OpenSSL 3.0.22-1~deb12u2, so no Debian package is pinned. A Debian fix
+# goes in UPDATES as its amd64 .deb from Debian's security archive.
 #
 #   sh image-updates.sh fetch DIRECTORY      downloads each file below into DIRECTORY and checks its SHA-256
-#   sh image-updates.sh install [DIRECTORY]  in the image build: installs the files in DIRECTORY, which must have
-#                                            the SHA-256 below, or, without one, the same versions of any Debian
-#                                            packages from Debian's archive and the json archive from rubygems.org,
-#                                            checked against its SHA-256 before it is installed
+#   sh image-updates.sh install [DIRECTORY]  in each stage of the image build: installs the files in DIRECTORY, which
+#                                            must have the SHA-256 below, or, without one, the same versions of any
+#                                            Debian packages from Debian's archive and the json archive from
+#                                            rubygems.org, checked against its SHA-256 before it is installed. A json
+#                                            already installed is kept.
 set -eu
 
 # SHA-256, file name and HTTPS source of each update. Debian files are the amd64 builds; installing without a
@@ -80,6 +81,12 @@ EOF
   check "$1"
 }
 
+# Whether json is already installed in the gem directory $1, as the image's slim stage receives it from the build stage,
+# which has the compilers its native extensions need.
+json_installed() {
+  [ -f "$1/specifications/json-$JSON_VERSION.gemspec" ]
+}
+
 install() {
   gem_dir=$(ruby -e 'print Gem.default_dir')
   if [ -n "${1:-}" ]; then
@@ -87,7 +94,7 @@ install() {
     deb_files=$(debs "$1")
     # shellcheck disable=SC2086 # one word per file: the names and vendor/cache have no spaces
     [ -z "$deb_files" ] || DEBIAN_FRONTEND=noninteractive dpkg -i $deb_files
-    gem install --local --no-document --install-dir "$gem_dir" "$1/json-$JSON_VERSION.gem"
+    json_installed "$gem_dir" || gem install --local --no-document --install-dir "$gem_dir" "$1/json-$JSON_VERSION.gem"
   else
     if [ -n "$(packages)" ]; then
       sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources
@@ -96,13 +103,15 @@ install() {
       DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $(packages)
       rm -rf /var/lib/apt/lists/*
     fi
-    # The json archive must match its pin before RubyGems runs any of it, such as its native extension builds.
-    download=$(mktemp -d)
-    curl --fail --silent --show-error --location --proto '=https' --output "$download/json-$JSON_VERSION.gem" "$(url_of "json-$JSON_VERSION.gem")"
-    [ "$(sha256 "$download/json-$JSON_VERSION.gem")" = "$(sum_of "json-$JSON_VERSION.gem")" ] \
-      || fail "rubygems.org served json-$JSON_VERSION.gem with another SHA-256"
-    gem install --local --no-document --install-dir "$gem_dir" "$download/json-$JSON_VERSION.gem"
-    rm -r "$download"
+    if ! json_installed "$gem_dir"; then
+      # The json archive must match its pin before RubyGems runs any of it, such as its native extension builds.
+      download=$(mktemp -d)
+      curl --fail --silent --show-error --location --proto '=https' --output "$download/json-$JSON_VERSION.gem" "$(url_of "json-$JSON_VERSION.gem")"
+      [ "$(sha256 "$download/json-$JSON_VERSION.gem")" = "$(sum_of "json-$JSON_VERSION.gem")" ] \
+        || fail "rubygems.org served json-$JSON_VERSION.gem with another SHA-256"
+      gem install --local --no-document --install-dir "$gem_dir" "$download/json-$JSON_VERSION.gem"
+      rm -r "$download"
+    fi
   fi
   for package in $(packages); do
     [ "$(dpkg-query -W -f='${Version}' "${package%%=*}")" = "${package#*=}" ] || fail "${package%%=*} is not ${package#*=}"

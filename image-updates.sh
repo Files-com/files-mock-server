@@ -1,27 +1,23 @@
 #!/bin/sh
 # Security fixes the Docker image applies on top of its pinned base image, each pinned by version and SHA-256
 # (see README, "Docker Image Usage"):
-# - Debian 12's OpenSSL 3.0.22-1~deb12u2 (DLA-4859-1) for libssl3, libssl-dev and openssl, and libde265-0
-#   1.0.11-1+deb12u3 (DLA-4789-1), from Debian's security archive;
-# - json 2.19.9 (CVE-2026-54696), which replaces Ruby 4.0.9's default json 2.18.0 for Ruby run outside the bundle.
+# - json 2.19.9 (CVE-2026-54696), which replaces Ruby 4.0.10's default json 2.18.3 for Ruby run outside the bundle.
 #   The server keeps the json version its Gemfile.lock names.
+# The 4.0.10 base already has Debian 12's OpenSSL 3.0.22-1~deb12u2 and libde265-0 1.0.11-1+deb12u4, so no Debian
+# package is pinned. A Debian fix goes in UPDATES as its amd64 .deb from Debian's security archive.
 #
 #   sh image-updates.sh fetch DIRECTORY      downloads each file below into DIRECTORY and checks its SHA-256
 #   sh image-updates.sh install [DIRECTORY]  in the image build: installs the files in DIRECTORY, which must have
-#                                            the SHA-256 below, or, without one, the same versions from Debian's
-#                                            archive and the json archive from rubygems.org, checked against its
-#                                            SHA-256 before it is installed
+#                                            the SHA-256 below, or, without one, the same versions of any Debian
+#                                            packages from Debian's archive and the json archive from rubygems.org,
+#                                            checked against its SHA-256 before it is installed
 set -eu
 
-# SHA-256, file name and HTTPS source of each update. The Debian files are the amd64 builds; installing without a
+# SHA-256, file name and HTTPS source of each update. Debian files are the amd64 builds; installing without a
 # DIRECTORY takes the same versions for the image's own architecture, authenticated by Debian's signed archive.
-UPDATES='cb4784740daa9b3b0eaea2b444bbefa686794afbbf3d678d238c1fd9875f2efd libssl3_3.0.22-1~deb12u2_amd64.deb https://deb.debian.org/debian-security/pool/updates/main/o/openssl/libssl3_3.0.22-1~deb12u2_amd64.deb
-c5f948bf6cd6e8e6e8539364bed3280ff67bc2e058de484a1f6cce8d5afcc90e libssl-dev_3.0.22-1~deb12u2_amd64.deb https://deb.debian.org/debian-security/pool/updates/main/o/openssl/libssl-dev_3.0.22-1~deb12u2_amd64.deb
-5cdf0b735b1c8a96ae0bf83ed328c83c2170f8320dedb035e98705b60b2d0cfe openssl_3.0.22-1~deb12u2_amd64.deb https://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.0.22-1~deb12u2_amd64.deb
-72c3edb400c3494974181e9ca75a11d859c715c9685c38fb251783c7c8841afe libde265-0_1.0.11-1+deb12u3_amd64.deb https://deb.debian.org/debian-security/pool/updates/main/libd/libde265/libde265-0_1.0.11-1+deb12u3_amd64.deb
-9b9025b7cdddafa38d316eca0b2358488e42d417045c1b90d216a9fefe46b79a json-2.19.9.gem https://rubygems.org/downloads/json-2.19.9.gem'
+UPDATES='9b9025b7cdddafa38d316eca0b2358488e42d417045c1b90d216a9fefe46b79a json-2.19.9.gem https://rubygems.org/downloads/json-2.19.9.gem'
 JSON_VERSION=2.19.9
-DEFAULT_JSON=2.18.0
+DEFAULT_JSON=2.18.3
 
 fail() {
   echo "image-updates.sh: $*" >&2
@@ -88,15 +84,18 @@ install() {
   gem_dir=$(ruby -e 'print Gem.default_dir')
   if [ -n "${1:-}" ]; then
     check "$1"
-    # shellcheck disable=SC2046 # one word per file: the names and vendor/cache have no spaces
-    DEBIAN_FRONTEND=noninteractive dpkg -i $(debs "$1")
+    deb_files=$(debs "$1")
+    # shellcheck disable=SC2086 # one word per file: the names and vendor/cache have no spaces
+    [ -z "$deb_files" ] || DEBIAN_FRONTEND=noninteractive dpkg -i $deb_files
     gem install --local --no-document --install-dir "$gem_dir" "$1/json-$JSON_VERSION.gem"
   else
-    sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources
-    apt-get update
-    # shellcheck disable=SC2046 # one word per name=version
-    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $(packages)
-    rm -rf /var/lib/apt/lists/*
+    if [ -n "$(packages)" ]; then
+      sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources
+      apt-get update
+      # shellcheck disable=SC2046 # one word per name=version
+      DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends $(packages)
+      rm -rf /var/lib/apt/lists/*
+    fi
     # The json archive must match its pin before RubyGems runs any of it, such as its native extension builds.
     download=$(mktemp -d)
     curl --fail --silent --show-error --location --proto '=https' --output "$download/json-$JSON_VERSION.gem" "$(url_of "json-$JSON_VERSION.gem")"

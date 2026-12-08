@@ -37,7 +37,7 @@ To run this server with Ruby ([Local Ruby Usage](#local-ruby-usage)):
 
 To run it in Docker ([Docker Image Usage](#docker-image-usage)), you need
 only Docker: the image brings its own Ruby (this directory's Dockerfile
-uses Ruby 4.0.9).
+uses Ruby 4.0.10).
 
 ## Generating This Server
 
@@ -109,8 +109,8 @@ The server in the image is this directory's, so its generation receipt
 (`lib/simulation/generation.json`) and its readiness report (below) say
 which schema it was generated from; check them before you rely on a run.
 
-The image starts from the official `ruby:4.0.9-bookworm` image (Ruby
-4.0.9 on Debian 12), pinned by its digest, and keeps that image's
+The image starts from the official `ruby:4.0.10-bookworm` image (Ruby
+4.0.10 on Debian 12), pinned by its digest, and keeps that image's
 RubyGems. It installs the Bundler that `Gemfile.lock` names (4.0.21), then
 exactly the locked gems, frozen: a `Gemfile` that disagrees with
 `Gemfile.lock` fails the build instead of changing the lock. The pin stops
@@ -119,15 +119,15 @@ operating system, Ruby or RubyGems up to date. Only linux/amd64 builds have
 been checked.
 
 Before the gems, the build applies the security fixes the pinned base does
-not have yet. `image-updates.sh` pins each one by version and SHA-256:
-Debian 12's OpenSSL 3.0.22 (`libssl3`, `libssl-dev`, `openssl`) and
-libde265 1.0.11-1+deb12u3 from Debian's security archive, and json 2.19.9
-from rubygems.org. json 2.19.9 replaces Ruby 4.0.9's default json 2.18.0
-(CVE-2026-54696), whose files the build removes, so Ruby run outside the
-bundle loads the fixed version; the server itself runs with the json
-`Gemfile.lock` names. When Debian replaces these package versions with
-newer fixes, the pins in `image-updates.sh` need updating: an online build
-fails once Debian's archive no longer serves the pinned versions.
+not have yet. `image-updates.sh` pins each one by version and SHA-256.
+Today that is json 2.19.9 from rubygems.org, which replaces Ruby 4.0.10's
+default json 2.18.3 (CVE-2026-54696), whose files the build removes, so
+Ruby run outside the bundle loads the fixed version; the server itself
+runs with the json `Gemfile.lock` names. The script can also pin Debian 12
+packages from Debian's security archive. The 4.0.10 base already has
+OpenSSL 3.0.22 and libde265 1.0.11-1+deb12u4, so it pins none now. When
+Debian replaces a pinned package version with a newer fix, that pin needs
+updating: an online build fails once Debian's archive no longer serves it.
 
 To build without network access, fill `vendor/cache` first. In this
 directory, on a machine with network access, curl and Ruby 3.3.12 or newer:
@@ -141,15 +141,16 @@ sh image-updates.sh fetch vendor/cache
 
 `bundle cache` collects every gem `Gemfile.lock` names, but not Bundler
 itself, which `gem fetch` adds; `image-updates.sh fetch` downloads the
-pinned Debian packages and json gem and checks each SHA-256. When
+pinned files (the json gem, and any Debian packages) and checks each
+SHA-256. When
 `vendor/cache` exists, the build installs the security fixes only from
 it, and a missing file or one with another SHA-256 fails the build. It
 then installs Bundler from its cached archive and uses cached gems or gems
 already installed in the base. A dependency missing from both fails
 instead of being fetched from rubygems.org. Provide the whole cache with
 the commands above, or remove the directory to use online installation.
-The cached Debian packages are amd64 builds, so a build from
-`vendor/cache` is for linux/amd64 only (`docker build --platform
+Cached Debian packages are amd64 builds, so while any are pinned, a build
+from `vendor/cache` is for linux/amd64 only (`docker build --platform
 linux/amd64` on other machines); an online build installs the same
 versions for its own architecture. Only the image's installation steps
 are offline: the Docker daemon still needs the base image, and may contact

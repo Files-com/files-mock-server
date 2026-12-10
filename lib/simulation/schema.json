@@ -6893,6 +6893,10 @@
               ],
               "required": false
             },
+            "s3_cors_allowed_origins": {
+              "type": "array(string)",
+              "required": false
+            },
             "folder_behavior_id": {
               "type": "int64",
               "format": "int32",
@@ -6937,6 +6941,10 @@
                 "unassigned",
                 "file_content"
               ],
+              "required": false
+            },
+            "s3_cors_allowed_origins": {
+              "type": "array(string)",
               "required": false
             },
             "folder_behavior_id": {
@@ -6995,6 +7003,9 @@
             "unassigned",
             "file_content"
           ]
+        },
+        "s3_cors_allowed_origins": {
+          "type": "array(string)"
         },
         "dns_status": {
           "type": "string",

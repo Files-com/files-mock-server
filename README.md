@@ -119,7 +119,10 @@ locked gems outside the development and test groups, frozen: a `Gemfile`
 that disagrees with `Gemfile.lock` fails the build instead of changing the
 lock. The pins stop the bases from changing between builds. They do not
 keep the bases' operating system, Ruby or RubyGems up to date. Only
-linux/amd64 builds have been checked.
+linux/amd64 builds have been checked. The server runs as the unprivileged
+user `files-mock-server` (UID and GID 10001), which owns only its home
+directory and cannot change the server's files, its gems or Bundler's
+settings.
 
 Before the gems, each stage applies the security fixes its pinned base does
 not have yet. `image-updates.sh` pins each one by version and SHA-256.
@@ -192,8 +195,10 @@ curl -s -X POST 127.0.0.1:40410/__files_mock/v1/reset -H 'Content-Type: applicat
 ```
 
 For `https` URLs, mount a certificate for `127.0.0.1` and bind TLS inside
-the container, for example
-`-v "$PWD/tls:/tls:ro" ... -b 'ssl://0.0.0.0:4443?key=/tls/key.pem&cert=/tls/cert.pem&verify_mode=none'`
+the container. The server must be able to read the key, which is usually
+readable only by its owner, so run the container as the user who owns the
+mounted files, for example
+`--user "$(id -u):$(id -g)" -v "$PWD/tls:/tls:ro" ... -b 'ssl://0.0.0.0:4443?key=/tls/key.pem&cert=/tls/cert.pem&verify_mode=none'`
 with `FILES_MOCK_TRANSFER_ORIGIN=https://127.0.0.1:40443` and
 `-p 127.0.0.1:40443:4443`.
 

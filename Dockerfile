@@ -35,6 +35,13 @@ COPY --from=build /usr/local/lib/ruby/gems/4.0.0 /usr/local/lib/ruby/gems/4.0.0
 RUN if [ -d vendor/cache ]; then sh image-updates.sh install vendor/cache; else sh image-updates.sh install; fi
 COPY --from=build /usr/local/bundle /usr/local/bundle
 ENV BUNDLE_FROZEN=true BUNDLE_WITHOUT=development:test
+# Runs the server as an unprivileged user, which owns only its home directory and cannot write to the installed gems
+# or Bundler's settings.
+RUN chmod 0755 /usr/local/bundle \
+    && groupadd --gid 10001 files-mock-server \
+    && useradd --no-log-init --uid 10001 --gid files-mock-server --create-home --home-dir /home/files-mock-server \
+      --shell /usr/sbin/nologin files-mock-server
+USER 10001:10001
 
 EXPOSE 4041
 ENTRYPOINT ["bundle", "exec", "puma"]

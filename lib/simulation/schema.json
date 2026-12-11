@@ -13825,6 +13825,13 @@
         "fingerprint_sha256": {
           "type": "string"
         },
+        "key_type": {
+          "type": "string"
+        },
+        "key_size": {
+          "type": "int64",
+          "format": "int64"
+        },
         "status": {
           "type": "string",
           "enum": [

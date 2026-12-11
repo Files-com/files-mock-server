@@ -1,15 +1,15 @@
 {
   "format": "files-mock-inventory",
   "format_version": 1,
-  "swagger_sha256": "a82e8a89e9011ba12e9f037560e4d0474d9cb8d8c517e9e37874acfa81a50fe7",
-  "models": 153,
-  "operations": 428,
+  "swagger_sha256": "0985ccf6c3c10b67796cd7b0fc33e11f7b3b55f462b035a6f97ba97091e02895",
+  "models": 154,
+  "operations": 430,
   "dispositions": {
     "fixture-response": 10,
     "gap": 40,
     "path-record": 3,
     "real-only": 5,
-    "record": 338,
+    "record": 340,
     "scoped-list": 8,
     "singleton": 2,
     "specialized": 22
@@ -560,6 +560,26 @@
       "shape": "member",
       "disposition": "record",
       "simulator_operation": "automations.delete"
+    },
+    {
+      "model": "AutomationFormFillerPreview",
+      "method": "find",
+      "operation_id": "GetAutomationFormFillerPreviewsId",
+      "verb": "GET",
+      "path": "/automation_form_filler_previews/{id}",
+      "shape": "member",
+      "disposition": "record",
+      "simulator_operation": "automation_form_filler_previews.find"
+    },
+    {
+      "model": "AutomationFormFillerPreview",
+      "method": "create",
+      "operation_id": "PostAutomationFormFillerPreviews",
+      "verb": "POST",
+      "path": "/automation_form_filler_previews",
+      "shape": "collection",
+      "disposition": "record",
+      "simulator_operation": "automation_form_filler_previews.create"
     },
     {
       "model": "AutomationLog",

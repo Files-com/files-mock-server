@@ -32,6 +32,7 @@ require "app/as2_outgoing_message_api"
 require "app/as2_partner_api"
 require "app/as2_station_api"
 require "app/automation_api"
+require "app/automation_form_filler_preview_api"
 require "app/automation_log_api"
 require "app/automation_run_api"
 require "app/automation_version_api"
@@ -156,6 +157,7 @@ class FilesMockServer::API < Grape::API
   mount FilesMockServer::As2PartnerAPI
   mount FilesMockServer::As2StationAPI
   mount FilesMockServer::AutomationAPI
+  mount FilesMockServer::AutomationFormFillerPreviewAPI
   mount FilesMockServer::AutomationLogAPI
   mount FilesMockServer::AutomationRunAPI
   mount FilesMockServer::AutomationVersionAPI

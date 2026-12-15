@@ -9878,6 +9878,15 @@
             "generate_email": {
               "type": "string",
               "required": false
+            },
+            "generate_key_type": {
+              "type": "string",
+              "enum": [
+                "rsa",
+                "gnupg_hybrid",
+                "rfc9980"
+              ],
+              "required": false
             }
           }
         },
@@ -9953,6 +9962,19 @@
         "user_id": {
           "type": "int64",
           "format": "int64"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "error",
+            "not_set",
+            "to_be_generated",
+            "generating",
+            "complete"
+          ]
+        },
+        "status_message": {
+          "type": "string"
         },
         "public_key_md5": {
           "type": "string"

@@ -3,13 +3,13 @@
   "format_version": 1,
   "swagger": {
     "name": "swagger_doc-production.json",
-    "sha256": "4991cc4641e1e25c425885553b0e6e3971eecfaf66d35e6c0636812620b1a4f1"
+    "sha256": "ea4841bbc7b09b3db05581864057d4cf875132fe0394a38edfddd310a8bfff87"
   },
-  "schema_sha256": "a3f81afb38f34174f4fa4e9bb8d74801305eddb648e6759e1dce5c18b9a17c81",
-  "simulator_version": "1.0.797",
+  "schema_sha256": "ea0571f47b4d165bf81b9293626b545c004df5e045758b742891a959a8cd68fc",
+  "simulator_version": "1.0.798",
   "generator": {
-    "commit": "643ee37f3b7e6f9c07634608a4ec7765c07d5142",
-    "tree": "731e5f2e7b182b1b47e17fa144dc10b5c0c12ca8",
+    "commit": "2375b80e388bc755cffbb6737ae8f28919241221",
+    "tree": "6432ae2b4538972d738dcd6f72323a27255e446d",
     "clean": true
   },
   "command": "ruby files-sdk-generator.rb --target mock-server --file swagger_doc-production.json"

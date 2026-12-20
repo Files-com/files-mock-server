@@ -21087,6 +21087,10 @@
               "type": "boolean",
               "required": false
             },
+            "exavault_api_available": {
+              "type": "boolean",
+              "required": false
+            },
             "sftp_host_key_type": {
               "type": "string",
               "required": false
@@ -21635,6 +21639,9 @@
         "email": {
           "type": "email",
           "format": "email"
+        },
+        "exavault_api_available": {
+          "type": "boolean"
         },
         "fedramp": {
           "type": "boolean"

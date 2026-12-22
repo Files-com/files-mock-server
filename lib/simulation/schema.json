@@ -13023,6 +13023,10 @@
               "format": "int32",
               "required": false
             },
+            "partner_channel_template_ids": {
+              "type": "array(int64)",
+              "required": false
+            },
             "responsible_group_id": {
               "type": "int64",
               "format": "int32",
@@ -13102,6 +13106,10 @@
             "partner_channel_template_id": {
               "type": "int64",
               "format": "int32",
+              "required": false
+            },
+            "partner_channel_template_ids": {
+              "type": "array(int64)",
               "required": false
             },
             "responsible_group_id": {
@@ -13200,6 +13208,9 @@
         "partner_channel_template_id": {
           "type": "int64",
           "format": "int64"
+        },
+        "partner_channel_template_ids": {
+          "type": "array(int64)"
         },
         "partnership_role": {
           "type": "string",

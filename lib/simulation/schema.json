@@ -6820,6 +6820,9 @@
             "require",
             "available_to_all_users"
           ]
+        },
+        "in_use": {
+          "type": "boolean"
         }
       }
     },

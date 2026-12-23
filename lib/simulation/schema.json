@@ -745,6 +745,10 @@
           "type": "int64",
           "format": "int32",
           "required": false
+        },
+        "revoke_bundles": {
+          "type": "boolean",
+          "required": false
         }
       }
     },

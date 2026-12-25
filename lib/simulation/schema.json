@@ -3732,9 +3732,6 @@
         },
         "public_certificate_not_after": {
           "type": "string"
-        },
-        "private_key_password_md5": {
-          "type": "string"
         }
       }
     },
@@ -9993,9 +9990,6 @@
           "type": "string"
         },
         "generated_private_key": {
-          "type": "string"
-        },
-        "private_key_password_md5": {
           "type": "string"
         }
       }

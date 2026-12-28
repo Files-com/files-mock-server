@@ -1806,11 +1806,6 @@
             "use_by_default": {
               "type": "boolean",
               "required": false
-            },
-            "workspace_id": {
-              "type": "int64",
-              "format": "int32",
-              "required": false
             }
           }
         },
@@ -7295,11 +7290,6 @@
               "type": "string",
               "required": false
             },
-            "workspace_id": {
-              "type": "int64",
-              "format": "int32",
-              "required": false
-            },
             "mount_mappings": {
               "type": "object",
               "required": false
@@ -7628,11 +7618,6 @@
               "type": "string",
               "required": true
             },
-            "workspace_id": {
-              "type": "int64",
-              "format": "int32",
-              "required": false
-            },
             "description": {
               "type": "string",
               "required": false
@@ -7643,6 +7628,11 @@
             },
             "default_channel": {
               "type": "boolean",
+              "required": false
+            },
+            "workspace_id": {
+              "type": "int64",
+              "format": "int32",
               "required": false
             }
           }
@@ -7659,11 +7649,6 @@
             },
             "name": {
               "type": "string",
-              "required": false
-            },
-            "workspace_id": {
-              "type": "int64",
-              "format": "int32",
               "required": false
             },
             "description": {
@@ -9532,11 +9517,6 @@
               "type": "boolean",
               "required": null
             },
-            "workspace_id": {
-              "type": "int64",
-              "format": "int32",
-              "required": null
-            },
             "skip_email": {
               "type": "boolean",
               "required": null
@@ -9551,6 +9531,11 @@
             },
             "form_fields": {
               "type": "array(object)",
+              "required": null
+            },
+            "workspace_id": {
+              "type": "int64",
+              "format": "int32",
               "required": null
             }
           }
@@ -9571,11 +9556,6 @@
             },
             "require_complete_metadata_capture": {
               "type": "boolean",
-              "required": null
-            },
-            "workspace_id": {
-              "type": "int64",
-              "format": "int32",
               "required": null
             },
             "skip_email": {
@@ -11408,11 +11388,6 @@
             },
             "name": {
               "type": "string",
-              "required": false
-            },
-            "workspace_id": {
-              "type": "int64",
-              "format": "int32",
               "required": false
             },
             "expected_remote_servers": {

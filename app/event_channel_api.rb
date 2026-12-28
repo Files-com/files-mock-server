@@ -15,10 +15,10 @@ module FilesMockServer
 
     params do
       requires :name, type: String
-      optional :workspace_id, type: Integer
       optional :description, type: String
       optional :enabled, type: Boolean
       optional :default_channel, type: Boolean
+      optional :workspace_id, type: Integer
     end
     post "/api/rest/v1/event_channels" do
       status 201
@@ -36,7 +36,6 @@ module FilesMockServer
     params do
       requires :id, type: Integer
       optional :name, type: String
-      optional :workspace_id, type: Integer
       optional :description, type: String
       optional :enabled, type: Boolean
       optional :default_channel, type: Boolean

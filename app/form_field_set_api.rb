@@ -16,11 +16,11 @@ module FilesMockServer
       optional :user_id, type: Integer
       optional :title, type: String
       optional :require_complete_metadata_capture, type: Boolean
-      optional :workspace_id, type: Integer
       optional :skip_email, type: Boolean
       optional :skip_name, type: Boolean
       optional :skip_company, type: Boolean
       optional :form_fields, type: [ Hash ]
+      optional :workspace_id, type: Integer
     end
     post "/api/rest/v1/form_field_sets" do
       status 201
@@ -39,7 +39,6 @@ module FilesMockServer
       requires :id, type: Integer
       optional :title, type: String
       optional :require_complete_metadata_capture, type: Boolean
-      optional :workspace_id, type: Integer
       optional :skip_email, type: Boolean
       optional :skip_name, type: Boolean
       optional :skip_company, type: Boolean

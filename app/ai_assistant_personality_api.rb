@@ -39,7 +39,6 @@ module FilesMockServer
       optional :name, type: String
       optional :system_prompt, type: String
       optional :use_by_default, type: Boolean
-      optional :workspace_id, type: Integer
     end
     patch "/api/rest/v1/ai_assistant_personalities/:id" do
       status 200

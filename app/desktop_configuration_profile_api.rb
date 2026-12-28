@@ -36,7 +36,6 @@ module FilesMockServer
     params do
       requires :id, type: Integer
       optional :name, type: String
-      optional :workspace_id, type: Integer
       optional :mount_mappings, type: Hash
       optional :use_for_all_users, type: Boolean
       optional :disable_drive_mounting, type: Boolean

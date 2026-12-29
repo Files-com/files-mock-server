@@ -3,10 +3,10 @@
   "format_version": 1,
   "swagger": {
     "name": "swagger_doc-production.json",
-    "sha256": "9fc8948df96141fe7bf9c4dcf1a3a6db29e298b636f96302b846456e3cb0f30d"
+    "sha256": "387747bf29d6c4920ff1b603ccb3bc7ecab1c65bdbcd53daa1b2908ec927be5e"
   },
-  "schema_sha256": "75e6b6e6ed2ad898bd6ee96317230ad31eb708d7d6d54c92ad334c3fd98cbd70",
-  "simulator_version": "1.0.822",
+  "schema_sha256": "3f3ed8d63a7ddf914bec5f7d8f7122952ecc8857ae2ab2fd76cdf934f3411a68",
+  "simulator_version": "1.0.823",
   "generator": {
     "commit": "e7c1dd1facf603b27b11cf840957187f989cb681",
     "tree": "bc80fbdcf3096d64aeb99b9aaf9164ae2196ce36",

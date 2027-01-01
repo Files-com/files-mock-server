@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 
 gem 'activesupport', '~> 8.1', '>= 8.1.4.1'
 gem 'grape', '~> 3.1.1'
-gem 'puma', '~> 8.0', '>= 8.0.2'
+gem 'puma', '~> 8.0', '>= 8.0.6'
 gem 'rack', '~> 3.2', '>= 3.2.9'
 
 # Tools for working on the server, which the Docker image does not install.

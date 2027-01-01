@@ -8972,11 +8972,6 @@
             "criteria": {
               "type": "object",
               "required": false
-            },
-            "workspace_id": {
-              "type": "int64",
-              "format": "int32",
-              "required": false
             }
           }
         },

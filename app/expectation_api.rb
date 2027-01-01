@@ -75,7 +75,6 @@ module FilesMockServer
       optional :inactivity_interval, type: Integer
       optional :max_open_interval, type: Integer
       optional :criteria, type: Hash
-      optional :workspace_id, type: Integer
     end
     patch "/api/rest/v1/expectations/:id" do
       status 200
